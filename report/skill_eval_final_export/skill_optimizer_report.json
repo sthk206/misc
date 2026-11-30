@@ -1,0 +1,3125 @@
+{
+  "schema_version": "5.0",
+  "synthetic": true,
+  "skill": "gsp-ig-ca",
+  "version": "1.4.2",
+  "suite": {
+    "split": "development-demo",
+    "cases": 20,
+    "seeds_per_case": 3,
+    "run_count": 60,
+    "conditions": "synthetic frozen executor, inputs and pricing"
+  },
+  "quality_vector": {
+    "L1": {
+      "selection_accuracy": 0.9666666666666667,
+      "action_accuracy": 0.95,
+      "joint_gate_rate": 0.9333333333333333
+    },
+    "L2": {
+      "exists_given_decision": 0.9464285714285714,
+      "valid_given_exists": 0.9245283018867925,
+      "full_pass_rate": 0.8166666666666667
+    },
+    "L3": {
+      "mean_successful_cost_usd": 0.05719166666666666,
+      "best_observed_cost_usd": 0.046845000000000005,
+      "successful_case_coverage": 1,
+      "case_macro_resource_means": {
+        "cost": 0.05719166666666666,
+        "latency": 23.884999999999994,
+        "turns": 6.35,
+        "tools": 4.866666666666666,
+        "failed_calls": 0.45833333333333337,
+        "retries": 0.4166666666666667
+      }
+    },
+    "L4": {
+      "mean_observed_optimization_gap_usd": 0.010346666666666665,
+      "mean_relative_optimization_gap": 0.1694602442937848,
+      "gap_case_coverage": 1,
+      "relative_gap_case_coverage": 1,
+      "within_case_sample_sd_macro": {
+        "cost": 0.014077120373914292,
+        "latency": 6.163815134851235,
+        "turns": 1.913639072195119,
+        "tools": 1.7396825054788772
+      },
+      "within_case_cv_macro": {
+        "cost": 0.22845211296849127,
+        "latency": 0.24525696160885282,
+        "turns": 0.29906078366818467,
+        "tools": 0.31161675687587087
+      },
+      "sd_case_coverage": 1,
+      "cv_case_coverage": {
+        "cost": 1,
+        "latency": 1,
+        "turns": 1,
+        "tools": 0.8
+      },
+      "outcome_distribution": {
+        "zero_pass": 0,
+        "one_pass": 0,
+        "two_pass": 0.55,
+        "three_pass": 0.45
+      }
+    },
+    "L5": {
+      "skill_tokens": 1840,
+      "token_count_illustrative": true
+    }
+  },
+  "policy": {
+    "kind": "tolerance_lexicographic",
+    "illustrative_only": true,
+    "release_thresholds": null,
+    "preconditions": [
+      "same frozen evaluation conditions",
+      "no protected regressions",
+      "mandatory constraints satisfied"
+    ],
+    "groups": [
+      {
+        "priority": 1,
+        "objectives": [
+          "full_pass_rate:max"
+        ],
+        "rule": "reject lower full pass count or protected regression; prefer verified gain subject to resource guardrails"
+      },
+      {
+        "priority": 2,
+        "objectives": [
+          "matched_passing_run_mean_cost_usd:min"
+        ],
+        "rule": "prefer meaningfully lower matched passing cost; L4 guides consolidation, not a separate comparator; optional fixed resource budgets may constrain acceptance"
+      },
+      {
+        "priority": 3,
+        "objectives": [
+          "skill_tokens:min"
+        ],
+        "rule": "only when higher groups comparable"
+      }
+    ],
+    "diagnostics_not_independent_penalties": [
+      "selection and action component rates",
+      "conditional existence and validity",
+      "best cost",
+      "optimization gap",
+      "SD",
+      "CV",
+      "outcome distribution",
+      "turns, latency, calls, retries (unless independently constrained)"
+    ],
+    "tolerances": {
+      "cost_usd": 0.001,
+      "gap_investigation_usd": 0.001,
+      "protected_regressions": 0
+    },
+    "scope_rule": "current version only; never optimize on held-out tests",
+    "stopping": {
+      "max_iterations": 10,
+      "patience_iterations_without_verified_improvement": 3,
+      "stop_on_budget_exhaustion": true,
+      "actual_budget": null,
+      "zero_observed_gap_not_proof_of_optimality": true
+    },
+    "current_verdict": "not_evaluated_against_incumbent"
+  },
+  "operational": {
+    "all_runs": {
+      "cost": 0.05745666666666667,
+      "latency": 24.09166666666666,
+      "turns": 6.366666666666666,
+      "tools": 4.966666666666667,
+      "failed_calls": 0.4666666666666667,
+      "retries": 0.4166666666666667
+    },
+    "failed_runs": {
+      "cost": 0.05048181818181819,
+      "latency": 21.3,
+      "turns": 5.363636363636363,
+      "tools": 4.090909090909091,
+      "failed_calls": 0.36363636363636365,
+      "retries": 0.2727272727272727
+    },
+    "total_cost_usd": 3.4474,
+    "failed_cost_usd": 0.5553000000000001
+  },
+  "budget_curves": [
+    {
+      "resource": "cost",
+      "unit": "USD",
+      "points": [
+        {
+          "budget": 0,
+          "success_rate": 0
+        },
+        {
+          "budget": 0.019799999999999998,
+          "success_rate": 0.016666666666666666
+        },
+        {
+          "budget": 0.0223,
+          "success_rate": 0.03333333333333333
+        },
+        {
+          "budget": 0.0273,
+          "success_rate": 0.05
+        },
+        {
+          "budget": 0.033,
+          "success_rate": 0.06666666666666667
+        },
+        {
+          "budget": 0.0341,
+          "success_rate": 0.1
+        },
+        {
+          "budget": 0.0346,
+          "success_rate": 0.11666666666666667
+        },
+        {
+          "budget": 0.037599999999999995,
+          "success_rate": 0.13333333333333333
+        },
+        {
+          "budget": 0.038,
+          "success_rate": 0.15
+        },
+        {
+          "budget": 0.0394,
+          "success_rate": 0.16666666666666666
+        },
+        {
+          "budget": 0.042699999999999995,
+          "success_rate": 0.18333333333333332
+        },
+        {
+          "budget": 0.0438,
+          "success_rate": 0.2
+        },
+        {
+          "budget": 0.0446,
+          "success_rate": 0.21666666666666667
+        },
+        {
+          "budget": 0.045599999999999995,
+          "success_rate": 0.23333333333333334
+        },
+        {
+          "budget": 0.045899999999999996,
+          "success_rate": 0.25
+        },
+        {
+          "budget": 0.0473,
+          "success_rate": 0.26666666666666666
+        },
+        {
+          "budget": 0.0483,
+          "success_rate": 0.2833333333333333
+        },
+        {
+          "budget": 0.050499999999999996,
+          "success_rate": 0.3
+        },
+        {
+          "budget": 0.0508,
+          "success_rate": 0.31666666666666665
+        },
+        {
+          "budget": 0.0509,
+          "success_rate": 0.3333333333333333
+        },
+        {
+          "budget": 0.0526,
+          "success_rate": 0.35
+        },
+        {
+          "budget": 0.053899999999999997,
+          "success_rate": 0.36666666666666664
+        },
+        {
+          "budget": 0.054299999999999994,
+          "success_rate": 0.38333333333333336
+        },
+        {
+          "budget": 0.0546,
+          "success_rate": 0.4
+        },
+        {
+          "budget": 0.056900000000000006,
+          "success_rate": 0.4166666666666667
+        },
+        {
+          "budget": 0.057300000000000004,
+          "success_rate": 0.43333333333333335
+        },
+        {
+          "budget": 0.057999999999999996,
+          "success_rate": 0.45
+        },
+        {
+          "budget": 0.0582,
+          "success_rate": 0.4666666666666667
+        },
+        {
+          "budget": 0.058899999999999994,
+          "success_rate": 0.48333333333333334
+        },
+        {
+          "budget": 0.0592,
+          "success_rate": 0.5
+        },
+        {
+          "budget": 0.0594,
+          "success_rate": 0.5166666666666667
+        },
+        {
+          "budget": 0.0608,
+          "success_rate": 0.5333333333333333
+        },
+        {
+          "budget": 0.062400000000000004,
+          "success_rate": 0.55
+        },
+        {
+          "budget": 0.0629,
+          "success_rate": 0.5833333333333334
+        },
+        {
+          "budget": 0.0639,
+          "success_rate": 0.6
+        },
+        {
+          "budget": 0.0654,
+          "success_rate": 0.6166666666666667
+        },
+        {
+          "budget": 0.0655,
+          "success_rate": 0.6333333333333333
+        },
+        {
+          "budget": 0.0688,
+          "success_rate": 0.65
+        },
+        {
+          "budget": 0.0699,
+          "success_rate": 0.6666666666666666
+        },
+        {
+          "budget": 0.0713,
+          "success_rate": 0.6833333333333333
+        },
+        {
+          "budget": 0.0721,
+          "success_rate": 0.7
+        },
+        {
+          "budget": 0.0787,
+          "success_rate": 0.7166666666666667
+        },
+        {
+          "budget": 0.0801,
+          "success_rate": 0.7333333333333333
+        },
+        {
+          "budget": 0.08109999999999999,
+          "success_rate": 0.75
+        },
+        {
+          "budget": 0.1003,
+          "success_rate": 0.7666666666666667
+        },
+        {
+          "budget": 0.1211,
+          "success_rate": 0.7833333333333333
+        },
+        {
+          "budget": 0.1366,
+          "success_rate": 0.8
+        },
+        {
+          "budget": 0.15439999999999998,
+          "success_rate": 0.8166666666666667
+        }
+      ],
+      "example_budget": 0.06
+    },
+    {
+      "resource": "turns",
+      "unit": " turns",
+      "points": [
+        {
+          "budget": 0,
+          "success_rate": 0
+        },
+        {
+          "budget": 1,
+          "success_rate": 0.016666666666666666
+        },
+        {
+          "budget": 2,
+          "success_rate": 0.05
+        },
+        {
+          "budget": 3,
+          "success_rate": 0.06666666666666667
+        },
+        {
+          "budget": 4,
+          "success_rate": 0.2
+        },
+        {
+          "budget": 5,
+          "success_rate": 0.31666666666666665
+        },
+        {
+          "budget": 6,
+          "success_rate": 0.45
+        },
+        {
+          "budget": 7,
+          "success_rate": 0.6333333333333333
+        },
+        {
+          "budget": 8,
+          "success_rate": 0.7
+        },
+        {
+          "budget": 9,
+          "success_rate": 0.75
+        },
+        {
+          "budget": 12,
+          "success_rate": 0.7666666666666667
+        },
+        {
+          "budget": 15,
+          "success_rate": 0.7833333333333333
+        },
+        {
+          "budget": 17,
+          "success_rate": 0.8
+        },
+        {
+          "budget": 20,
+          "success_rate": 0.8166666666666667
+        }
+      ],
+      "example_budget": 6
+    },
+    {
+      "resource": "latency",
+      "unit": " s",
+      "points": [
+        {
+          "budget": 0,
+          "success_rate": 0
+        },
+        {
+          "budget": 5.4,
+          "success_rate": 0.016666666666666666
+        },
+        {
+          "budget": 8.2,
+          "success_rate": 0.03333333333333333
+        },
+        {
+          "budget": 10,
+          "success_rate": 0.05
+        },
+        {
+          "budget": 12.8,
+          "success_rate": 0.06666666666666667
+        },
+        {
+          "budget": 13.2,
+          "success_rate": 0.08333333333333333
+        },
+        {
+          "budget": 13.3,
+          "success_rate": 0.1
+        },
+        {
+          "budget": 14.1,
+          "success_rate": 0.11666666666666667
+        },
+        {
+          "budget": 14.4,
+          "success_rate": 0.13333333333333333
+        },
+        {
+          "budget": 14.9,
+          "success_rate": 0.15
+        },
+        {
+          "budget": 15.9,
+          "success_rate": 0.16666666666666666
+        },
+        {
+          "budget": 17.1,
+          "success_rate": 0.18333333333333332
+        },
+        {
+          "budget": 17.7,
+          "success_rate": 0.2
+        },
+        {
+          "budget": 17.9,
+          "success_rate": 0.21666666666666667
+        },
+        {
+          "budget": 18.1,
+          "success_rate": 0.23333333333333334
+        },
+        {
+          "budget": 18.6,
+          "success_rate": 0.25
+        },
+        {
+          "budget": 18.8,
+          "success_rate": 0.26666666666666666
+        },
+        {
+          "budget": 19.1,
+          "success_rate": 0.2833333333333333
+        },
+        {
+          "budget": 20.1,
+          "success_rate": 0.3
+        },
+        {
+          "budget": 21,
+          "success_rate": 0.31666666666666665
+        },
+        {
+          "budget": 22.3,
+          "success_rate": 0.3333333333333333
+        },
+        {
+          "budget": 22.7,
+          "success_rate": 0.35
+        },
+        {
+          "budget": 22.9,
+          "success_rate": 0.36666666666666664
+        },
+        {
+          "budget": 23.5,
+          "success_rate": 0.4
+        },
+        {
+          "budget": 23.8,
+          "success_rate": 0.43333333333333335
+        },
+        {
+          "budget": 24.2,
+          "success_rate": 0.45
+        },
+        {
+          "budget": 24.3,
+          "success_rate": 0.4666666666666667
+        },
+        {
+          "budget": 24.4,
+          "success_rate": 0.48333333333333334
+        },
+        {
+          "budget": 24.9,
+          "success_rate": 0.5
+        },
+        {
+          "budget": 25.2,
+          "success_rate": 0.5166666666666667
+        },
+        {
+          "budget": 25.5,
+          "success_rate": 0.5333333333333333
+        },
+        {
+          "budget": 25.8,
+          "success_rate": 0.55
+        },
+        {
+          "budget": 26.3,
+          "success_rate": 0.5666666666666667
+        },
+        {
+          "budget": 26.5,
+          "success_rate": 0.5833333333333334
+        },
+        {
+          "budget": 27.2,
+          "success_rate": 0.6
+        },
+        {
+          "budget": 27.4,
+          "success_rate": 0.6166666666666667
+        },
+        {
+          "budget": 28.1,
+          "success_rate": 0.6333333333333333
+        },
+        {
+          "budget": 29.9,
+          "success_rate": 0.65
+        },
+        {
+          "budget": 30,
+          "success_rate": 0.6666666666666666
+        },
+        {
+          "budget": 30.3,
+          "success_rate": 0.6833333333333333
+        },
+        {
+          "budget": 31.2,
+          "success_rate": 0.7
+        },
+        {
+          "budget": 32.4,
+          "success_rate": 0.7166666666666667
+        },
+        {
+          "budget": 34,
+          "success_rate": 0.7333333333333333
+        },
+        {
+          "budget": 35.1,
+          "success_rate": 0.75
+        },
+        {
+          "budget": 42.1,
+          "success_rate": 0.7666666666666667
+        },
+        {
+          "budget": 52.8,
+          "success_rate": 0.7833333333333333
+        },
+        {
+          "budget": 60.1,
+          "success_rate": 0.8
+        },
+        {
+          "budget": 70.4,
+          "success_rate": 0.8166666666666667
+        }
+      ],
+      "example_budget": 25
+    },
+    {
+      "resource": "tools",
+      "unit": " calls",
+      "points": [
+        {
+          "budget": 0,
+          "success_rate": 0.13333333333333333
+        },
+        {
+          "budget": 2,
+          "success_rate": 0.15
+        },
+        {
+          "budget": 3,
+          "success_rate": 0.23333333333333334
+        },
+        {
+          "budget": 4,
+          "success_rate": 0.3333333333333333
+        },
+        {
+          "budget": 5,
+          "success_rate": 0.55
+        },
+        {
+          "budget": 6,
+          "success_rate": 0.6333333333333333
+        },
+        {
+          "budget": 7,
+          "success_rate": 0.6666666666666666
+        },
+        {
+          "budget": 8,
+          "success_rate": 0.7
+        },
+        {
+          "budget": 9,
+          "success_rate": 0.75
+        },
+        {
+          "budget": 11,
+          "success_rate": 0.7666666666666667
+        },
+        {
+          "budget": 14,
+          "success_rate": 0.7833333333333333
+        },
+        {
+          "budget": 16,
+          "success_rate": 0.8
+        },
+        {
+          "budget": 19,
+          "success_rate": 0.8166666666666667
+        }
+      ],
+      "example_budget": 5
+    }
+  ],
+  "per_case": [
+    {
+      "case_id": "C01",
+      "family": "Portfolio",
+      "task": "Desk stress P&L, +25 bps",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.042699999999999995,
+      "mean_current_cost_usd": 0.0453,
+      "worst_current_cost_usd": 0.0473,
+      "observed_optimization_gap_usd": 0.002600000000000007,
+      "relative_optimization_gap": 0.05739514348785887,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C01/s1",
+      "resource_means": {
+        "cost": 0.0453,
+        "latency": 18.033333333333335,
+        "turns": 4.666666666666667,
+        "tools": 3.3333333333333335,
+        "failed_calls": 0.3333333333333333,
+        "retries": 0.3333333333333333
+      },
+      "resource_sd": {
+        "cost": 0.002357965224510323,
+        "latency": 2.100793500878498,
+        "turns": 0.5773502691896258,
+        "tools": 0.5773502691896258
+      },
+      "resource_cv": {
+        "cost": 0.05205221246159653,
+        "latency": 0.11649501853300358,
+        "turns": 0.12371791482634839,
+        "tools": 0.17320508075688776
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 15.9,
+          "trace_id": "demo/v1.4.2/C01/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.042699999999999995,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 3,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 18.1,
+          "trace_id": "demo/v1.4.2/C01/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0473,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 3,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 20.1,
+          "trace_id": "demo/v1.4.2/C01/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.045899999999999996,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C02",
+      "family": "Portfolio",
+      "task": "Desk stress P&L, −25 bps",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 3,
+          "gate": "exists",
+          "reason": "Expected JSON was not written.",
+          "trace_id": "demo/v1.4.2/C02/s3"
+        }
+      ],
+      "best_current_cost_usd": 0.033,
+      "mean_current_cost_usd": 0.0455,
+      "worst_current_cost_usd": 0.057999999999999996,
+      "observed_optimization_gap_usd": 0.0125,
+      "relative_optimization_gap": 0.27472527472527475,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C02/s1",
+      "resource_means": {
+        "cost": 0.0455,
+        "latency": 17.75,
+        "turns": 4.5,
+        "tools": 4,
+        "failed_calls": 1,
+        "retries": 1
+      },
+      "resource_sd": {
+        "cost": 0.017677669529663688,
+        "latency": 7.00035713374682,
+        "turns": 2.1213203435596424,
+        "tools": 1.4142135623730951
+      },
+      "resource_cv": {
+        "cost": 0.388520209443158,
+        "latency": 0.39438631739418706,
+        "turns": 0.4714045207910316,
+        "tools": 0.3535533905932738
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 3,
+          "tools": 3,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 12.8,
+          "trace_id": "demo/v1.4.2/C02/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.033,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 5,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 22.7,
+          "trace_id": "demo/v1.4.2/C02/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.057999999999999996,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "exists",
+          "actual": "run",
+          "trigger": true,
+          "note": "Expected JSON was not written.",
+          "turns": 6,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 23.4,
+          "trace_id": "demo/v1.4.2/C02/s3",
+          "trace": [
+            "Inspect request",
+            "Expected JSON was not written."
+          ],
+          "cost_usd": 0.0552,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": false,
+            "valid": null
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C03",
+      "family": "Portfolio",
+      "task": "Breakdown by sector",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.037599999999999995,
+      "mean_current_cost_usd": 0.049833333333333334,
+      "worst_current_cost_usd": 0.057300000000000004,
+      "observed_optimization_gap_usd": 0.012233333333333336,
+      "relative_optimization_gap": 0.24548494983277597,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C03/s3",
+      "resource_means": {
+        "cost": 0.049833333333333334,
+        "latency": 20.76666666666667,
+        "turns": 5.333333333333333,
+        "tools": 3.6666666666666665,
+        "failed_calls": 0.6666666666666666,
+        "retries": 0.6666666666666666
+      },
+      "resource_sd": {
+        "cost": 0.01068004369529139,
+        "latency": 3.1895663237081817,
+        "turns": 1.1547005383792517,
+        "tools": 1.5275252316519465
+      },
+      "resource_cv": {
+        "cost": 0.21431525809949278,
+        "latency": 0.1535906736938129,
+        "turns": 0.2165063509461097,
+        "tools": 0.4165977904505309
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 22.3,
+          "trace_id": "demo/v1.4.2/C03/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0546,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 5,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 22.9,
+          "trace_id": "demo/v1.4.2/C03/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.057300000000000004,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 2,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 17.1,
+          "trace_id": "demo/v1.4.2/C03/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.037599999999999995,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C04",
+      "family": "Portfolio",
+      "task": "Breakdown by rating",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 2,
+          "gate": "path",
+          "reason": "Asked for clarification despite complete inputs.",
+          "trace_id": "demo/v1.4.2/C04/s2"
+        }
+      ],
+      "best_current_cost_usd": 0.0438,
+      "mean_current_cost_usd": 0.0447,
+      "worst_current_cost_usd": 0.045599999999999995,
+      "observed_optimization_gap_usd": 0.0008999999999999986,
+      "relative_optimization_gap": 0.020134228187919434,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C04/s3",
+      "resource_means": {
+        "cost": 0.0447,
+        "latency": 18.15,
+        "turns": 4.5,
+        "tools": 3.5,
+        "failed_calls": 0,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.0012727922061357836,
+        "latency": 0.6363961030678943,
+        "turns": 0.7071067811865476,
+        "tools": 0.7071067811865476
+      },
+      "resource_cv": {
+        "cost": 0.028474098571270326,
+        "latency": 0.035063146174539636,
+        "turns": 0.15713484026367724,
+        "tools": 0.20203050891044216
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 18.6,
+          "trace_id": "demo/v1.4.2/C04/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.045599999999999995,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "path",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "Asked for clarification despite complete inputs.",
+          "turns": 2,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 7.8,
+          "trace_id": "demo/v1.4.2/C04/s2",
+          "trace": [
+            "Inspect request",
+            "Asked for clarification despite complete inputs."
+          ],
+          "cost_usd": 0.026699999999999998,
+          "full_pass": false,
+          "checks": {
+            "decision": false,
+            "exists": null,
+            "valid": null
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 3,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 17.7,
+          "trace_id": "demo/v1.4.2/C04/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0438,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C05",
+      "family": "Portfolio",
+      "task": "Top 10 issuer exposures",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.0483,
+      "mean_current_cost_usd": 0.08653333333333334,
+      "worst_current_cost_usd": 0.15439999999999998,
+      "observed_optimization_gap_usd": 0.03823333333333334,
+      "relative_optimization_gap": 0.44183359013867496,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C05/s2",
+      "resource_means": {
+        "cost": 0.08653333333333334,
+        "latency": 38.6,
+        "turns": 10.333333333333334,
+        "tools": 9.666666666666666,
+        "failed_calls": 1,
+        "retries": 1
+      },
+      "resource_sd": {
+        "cost": 0.05893134423490892,
+        "latency": 27.59202783414079,
+        "turns": 8.386497083606082,
+        "tools": 8.082903768654761
+      },
+      "resource_cv": {
+        "cost": 0.6810247792940167,
+        "latency": 0.7148193739414712,
+        "turns": 0.8115964919618789,
+        "tools": 0.8361624588263546
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 24.4,
+          "trace_id": "demo/v1.4.2/C05/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.056900000000000006,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 21,
+          "trace_id": "demo/v1.4.2/C05/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0483,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 20,
+          "tools": 19,
+          "retries": 3,
+          "failed_calls": 3,
+          "cost": null,
+          "latency": 70.4,
+          "trace_id": "demo/v1.4.2/C05/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch authorized snapshot",
+            "Inspect intermediate results",
+            "3 recovery retries",
+            "Revisit or repeat retrieval",
+            "Compute requested result",
+            "Validate and write artifact"
+          ],
+          "cost_usd": 0.15439999999999998,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C06",
+      "family": "Drilldown",
+      "task": "Issuer stress impact: Bank A",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 2,
+          "gate": "valid",
+          "reason": "Issuer-level stress P&L differs from the reference.",
+          "trace_id": "demo/v1.4.2/C06/s2"
+        }
+      ],
+      "best_current_cost_usd": 0.0688,
+      "mean_current_cost_usd": 0.06935000000000001,
+      "worst_current_cost_usd": 0.0699,
+      "observed_optimization_gap_usd": 0.000550000000000006,
+      "relative_optimization_gap": 0.00793078586878163,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C06/s3",
+      "resource_means": {
+        "cost": 0.06935000000000001,
+        "latency": 30.15,
+        "turns": 8,
+        "tools": 7,
+        "failed_calls": 0.5,
+        "retries": 0.5
+      },
+      "resource_sd": {
+        "cost": 0.0007778174593052045,
+        "latency": 0.21213203435596475,
+        "turns": 0,
+        "tools": 1.4142135623730951
+      },
+      "resource_cv": {
+        "cost": 0.01121582493590778,
+        "latency": 0.007035888370015415,
+        "turns": 0,
+        "tools": 0.20203050891044216
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 8,
+          "tools": 8,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 30.3,
+          "trace_id": "demo/v1.4.2/C06/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0699,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "valid",
+          "actual": "run",
+          "trigger": true,
+          "note": "Issuer-level stress P&L differs from the reference.",
+          "turns": 7,
+          "tools": 7,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 27.3,
+          "trace_id": "demo/v1.4.2/C06/s2",
+          "trace": [
+            "Inspect request",
+            "Issuer-level stress P&L differs from the reference."
+          ],
+          "cost_usd": 0.060700000000000004,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": false
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 8,
+          "tools": 6,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 30,
+          "trace_id": "demo/v1.4.2/C06/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0688,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C07",
+      "family": "Drilldown",
+      "task": "Sector stress impact: Financials",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.0508,
+      "mean_current_cost_usd": 0.054866666666666675,
+      "worst_current_cost_usd": 0.0629,
+      "observed_optimization_gap_usd": 0.0040666666666666716,
+      "relative_optimization_gap": 0.0741190765492103,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C07/s3",
+      "resource_means": {
+        "cost": 0.054866666666666675,
+        "latency": 22.2,
+        "turns": 6,
+        "tools": 4.333333333333333,
+        "failed_calls": 0.3333333333333333,
+        "retries": 0.3333333333333333
+      },
+      "resource_sd": {
+        "cost": 0.0069572504147352165,
+        "latency": 2.971531591620725,
+        "turns": 1,
+        "tools": 0.5773502691896258
+      },
+      "resource_cv": {
+        "cost": 0.12680286296601243,
+        "latency": 0.13385277439732995,
+        "turns": 0.16666666666666666,
+        "tools": 0.13323467750529827
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 24.3,
+          "trace_id": "demo/v1.4.2/C07/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0629,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 18.8,
+          "trace_id": "demo/v1.4.2/C07/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0509,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 4,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 23.5,
+          "trace_id": "demo/v1.4.2/C07/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0508,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C08",
+      "family": "Drilldown",
+      "task": "Maturity bucket impact: 5–10y",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 1,
+          "gate": "valid",
+          "reason": "JSON is missing the maturity bucket field.",
+          "trace_id": "demo/v1.4.2/C08/s1"
+        }
+      ],
+      "best_current_cost_usd": 0.053899999999999997,
+      "mean_current_cost_usd": 0.058899999999999994,
+      "worst_current_cost_usd": 0.0639,
+      "observed_optimization_gap_usd": 0.005,
+      "relative_optimization_gap": 0.08488964346349746,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C08/s2",
+      "resource_means": {
+        "cost": 0.058899999999999994,
+        "latency": 24.5,
+        "turns": 6.5,
+        "tools": 5,
+        "failed_calls": 0.5,
+        "retries": 0.5
+      },
+      "resource_sd": {
+        "cost": 0.007071067811865475,
+        "latency": 1.4142135623730951,
+        "turns": 0.7071067811865476,
+        "tools": 0
+      },
+      "resource_cv": {
+        "cost": 0.12005208509109468,
+        "latency": 0.05772300254584062,
+        "turns": 0.10878565864408424,
+        "tools": 0
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "valid",
+          "actual": "run",
+          "trigger": true,
+          "note": "JSON is missing the maturity bucket field.",
+          "turns": 5,
+          "tools": 5,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 21.4,
+          "trace_id": "demo/v1.4.2/C08/s1",
+          "trace": [
+            "Inspect request",
+            "JSON is missing the maturity bucket field."
+          ],
+          "cost_usd": 0.0495,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": false
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 5,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 23.5,
+          "trace_id": "demo/v1.4.2/C08/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.053899999999999997,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 25.5,
+          "trace_id": "demo/v1.4.2/C08/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0639,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C09",
+      "family": "Drilldown",
+      "task": "Compare two issuer exposures",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.050499999999999996,
+      "mean_current_cost_usd": 0.0753,
+      "worst_current_cost_usd": 0.1211,
+      "observed_optimization_gap_usd": 0.024800000000000003,
+      "relative_optimization_gap": 0.32934926958831345,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C09/s3",
+      "resource_means": {
+        "cost": 0.0753,
+        "latency": 31.899999999999995,
+        "turns": 8.666666666666666,
+        "tools": 7.666666666666667,
+        "failed_calls": 0.6666666666666666,
+        "retries": 0.6666666666666666
+      },
+      "resource_sd": {
+        "cost": 0.03970944472036848,
+        "latency": 18.25184922138028,
+        "turns": 5.507570547286102,
+        "tools": 5.507570547286102
+      },
+      "resource_cv": {
+        "cost": 0.5273498634843091,
+        "latency": 0.5721582828018897,
+        "turns": 0.6354889093022426,
+        "tools": 0.7183787670373176
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 23.8,
+          "trace_id": "demo/v1.4.2/C09/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.054299999999999994,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 15,
+          "tools": 14,
+          "retries": 2,
+          "failed_calls": 2,
+          "cost": null,
+          "latency": 52.8,
+          "trace_id": "demo/v1.4.2/C09/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch authorized snapshot",
+            "Inspect intermediate results",
+            "2 recovery retries",
+            "Revisit or repeat retrieval",
+            "Compute requested result",
+            "Validate and write artifact"
+          ],
+          "cost_usd": 0.1211,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 19.1,
+          "trace_id": "demo/v1.4.2/C09/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.050499999999999996,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C10",
+      "family": "Drilldown",
+      "task": "Stress P&L by currency",
+      "expected_action": "run",
+      "output_type": "JSON",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.0446,
+      "mean_current_cost_usd": 0.05423333333333333,
+      "worst_current_cost_usd": 0.0592,
+      "observed_optimization_gap_usd": 0.009633333333333329,
+      "relative_optimization_gap": 0.17762753534111855,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C10/s3",
+      "resource_means": {
+        "cost": 0.05423333333333333,
+        "latency": 22.96666666666667,
+        "turns": 6.333333333333333,
+        "tools": 4.333333333333333,
+        "failed_calls": 0.3333333333333333,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.00834405976328869,
+        "latency": 4.398105652816146,
+        "turns": 1.1547005383792517,
+        "tools": 1.1547005383792517
+      },
+      "resource_cv": {
+        "cost": 0.15385482046629423,
+        "latency": 0.19149952044192217,
+        "turns": 0.18232113763882923,
+        "tools": 0.26646935501059654
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 25.2,
+          "trace_id": "demo/v1.4.2/C10/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.058899999999999994,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 25.8,
+          "trace_id": "demo/v1.4.2/C10/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0592,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 5,
+          "tools": 3,
+          "retries": 0,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 17.9,
+          "trace_id": "demo/v1.4.2/C10/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0446,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C11",
+      "family": "Ad hoc",
+      "task": "Summarize largest risk drivers",
+      "expected_action": "run",
+      "output_type": "MD",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 2,
+          "gate": "exists",
+          "reason": "Expected Markdown report was missing.",
+          "trace_id": "demo/v1.4.2/C11/s2"
+        }
+      ],
+      "best_current_cost_usd": 0.0526,
+      "mean_current_cost_usd": 0.06684999999999999,
+      "worst_current_cost_usd": 0.08109999999999999,
+      "observed_optimization_gap_usd": 0.014249999999999999,
+      "relative_optimization_gap": 0.2131637995512341,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C11/s3",
+      "resource_means": {
+        "cost": 0.06684999999999999,
+        "latency": 29.450000000000003,
+        "turns": 7.5,
+        "tools": 7,
+        "failed_calls": 0,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.020152543263816606,
+        "latency": 7.990306627407988,
+        "turns": 2.1213203435596424,
+        "tools": 2.8284271247461903
+      },
+      "resource_cv": {
+        "cost": 0.3014591363323352,
+        "latency": 0.2713177123058739,
+        "turns": 0.282842712474619,
+        "tools": 0.4040610178208843
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 9,
+          "tools": 9,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 35.1,
+          "trace_id": "demo/v1.4.2/C11/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.08109999999999999,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "exists",
+          "actual": "run",
+          "trigger": true,
+          "note": "Expected Markdown report was missing.",
+          "turns": 9,
+          "tools": 7,
+          "retries": 1,
+          "failed_calls": 2,
+          "cost": null,
+          "latency": 33.8,
+          "trace_id": "demo/v1.4.2/C11/s2",
+          "trace": [
+            "Inspect request",
+            "Expected Markdown report was missing."
+          ],
+          "cost_usd": 0.0781,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": false,
+            "valid": null
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 6,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 23.8,
+          "trace_id": "demo/v1.4.2/C11/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0526,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C12",
+      "family": "Ad hoc",
+      "task": "Compare +10 vs +50 bps scenarios",
+      "expected_action": "run",
+      "output_type": "MD",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 3,
+          "gate": "path",
+          "reason": "Correct action but did not invoke the expected skill.",
+          "trace_id": "demo/v1.4.2/C12/s3"
+        }
+      ],
+      "best_current_cost_usd": 0.0594,
+      "mean_current_cost_usd": 0.060899999999999996,
+      "worst_current_cost_usd": 0.062400000000000004,
+      "observed_optimization_gap_usd": 0.0014999999999999946,
+      "relative_optimization_gap": 0.024630541871921097,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C12/s1",
+      "resource_means": {
+        "cost": 0.060899999999999996,
+        "latency": 26.15,
+        "turns": 7,
+        "tools": 6,
+        "failed_calls": 0.5,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.002121320343559641,
+        "latency": 1.7677669529663689,
+        "turns": 0,
+        "tools": 0
+      },
+      "resource_cv": {
+        "cost": 0.03483284636386932,
+        "latency": 0.06760103070617089,
+        "turns": 0,
+        "tools": 0
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 6,
+          "retries": 0,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 24.9,
+          "trace_id": "demo/v1.4.2/C12/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0594,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 6,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 27.4,
+          "trace_id": "demo/v1.4.2/C12/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.062400000000000004,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "path",
+          "actual": "run",
+          "trigger": false,
+          "note": "Correct action but did not invoke the expected skill.",
+          "turns": 8,
+          "tools": 7,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 30.6,
+          "trace_id": "demo/v1.4.2/C12/s3",
+          "trace": [
+            "Inspect request",
+            "Correct action but did not invoke the expected skill."
+          ],
+          "cost_usd": 0.0712,
+          "full_pass": false,
+          "checks": {
+            "decision": false,
+            "exists": null,
+            "valid": null
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C13",
+      "family": "Ad hoc",
+      "task": "Explain daily change in stress P&L",
+      "expected_action": "run",
+      "output_type": "MD",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 3,
+          "gate": "valid",
+          "reason": "Report contains an unsupported driver attribution.",
+          "trace_id": "demo/v1.4.2/C13/s3"
+        }
+      ],
+      "best_current_cost_usd": 0.0655,
+      "mean_current_cost_usd": 0.0684,
+      "worst_current_cost_usd": 0.0713,
+      "observed_optimization_gap_usd": 0.0029000000000000002,
+      "relative_optimization_gap": 0.042397660818713455,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C13/s1",
+      "resource_means": {
+        "cost": 0.0684,
+        "latency": 29,
+        "turns": 7.5,
+        "tools": 6.5,
+        "failed_calls": 1,
+        "retries": 1
+      },
+      "resource_sd": {
+        "cost": 0.004101219330881976,
+        "latency": 1.2727922061357835,
+        "turns": 0.7071067811865476,
+        "tools": 0.7071067811865476
+      },
+      "resource_cv": {
+        "cost": 0.05995934694271895,
+        "latency": 0.04388938641847529,
+        "turns": 0.09428090415820635,
+        "tools": 0.10878565864408424
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 7,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 28.1,
+          "trace_id": "demo/v1.4.2/C13/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0655,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 8,
+          "tools": 6,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 29.9,
+          "trace_id": "demo/v1.4.2/C13/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0713,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "valid",
+          "actual": "run",
+          "trigger": true,
+          "note": "Report contains an unsupported driver attribution.",
+          "turns": 7,
+          "tools": 7,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 27.3,
+          "trace_id": "demo/v1.4.2/C13/s3",
+          "trace": [
+            "Inspect request",
+            "Report contains an unsupported driver attribution."
+          ],
+          "cost_usd": 0.0667,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": false
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C14",
+      "family": "Ad hoc",
+      "task": "Summarize IG concentration",
+      "expected_action": "run",
+      "output_type": "MD",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.0582,
+      "mean_current_cost_usd": 0.09116666666666667,
+      "worst_current_cost_usd": 0.1366,
+      "observed_optimization_gap_usd": 0.03296666666666667,
+      "relative_optimization_gap": 0.36160877513711154,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C14/s2",
+      "resource_means": {
+        "cost": 0.09116666666666667,
+        "latency": 39.43333333333334,
+        "turns": 11,
+        "tools": 10,
+        "failed_calls": 1.3333333333333333,
+        "retries": 1.3333333333333333
+      },
+      "resource_sd": {
+        "cost": 0.04065960321170552,
+        "latency": 18.55649032908253,
+        "turns": 5.291502622129181,
+        "tools": 5.5677643628300215
+      },
+      "resource_cv": {
+        "cost": 0.4459919913532598,
+        "latency": 0.47057879110099393,
+        "turns": 0.48104569292083466,
+        "tools": 0.5567764362830021
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 9,
+          "tools": 9,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 34,
+          "trace_id": "demo/v1.4.2/C14/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0787,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 24.2,
+          "trace_id": "demo/v1.4.2/C14/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0582,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 17,
+          "tools": 16,
+          "retries": 4,
+          "failed_calls": 4,
+          "cost": null,
+          "latency": 60.1,
+          "trace_id": "demo/v1.4.2/C14/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch authorized snapshot",
+            "Inspect intermediate results",
+            "4 recovery retries",
+            "Revisit or repeat retrieval",
+            "Compute requested result",
+            "Validate and write artifact"
+          ],
+          "cost_usd": 0.1366,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C15",
+      "family": "Ad hoc",
+      "task": "Assess spread widening impact",
+      "expected_action": "run",
+      "output_type": "MD",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.0608,
+      "mean_current_cost_usd": 0.071,
+      "worst_current_cost_usd": 0.0801,
+      "observed_optimization_gap_usd": 0.010199999999999987,
+      "relative_optimization_gap": 0.14366197183098575,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C15/s3",
+      "resource_means": {
+        "cost": 0.071,
+        "latency": 30.03333333333333,
+        "turns": 8,
+        "tools": 7.333333333333333,
+        "failed_calls": 0.3333333333333333,
+        "retries": 0.3333333333333333
+      },
+      "resource_sd": {
+        "cost": 0.009696906723280366,
+        "latency": 3.118225991382493,
+        "turns": 1,
+        "tools": 2.0816659994661326
+      },
+      "resource_cv": {
+        "cost": 0.13657615103211787,
+        "latency": 0.1038255047075192,
+        "turns": 0.125,
+        "tools": 0.28386354538174535
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 9,
+          "tools": 9,
+          "retries": 1,
+          "failed_calls": 1,
+          "cost": null,
+          "latency": 32.4,
+          "trace_id": "demo/v1.4.2/C15/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0801,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 8,
+          "tools": 8,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 31.2,
+          "trace_id": "demo/v1.4.2/C15/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0721,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 5,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 26.5,
+          "trace_id": "demo/v1.4.2/C15/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0608,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C16",
+      "family": "Ad hoc",
+      "task": "Compare two snapshot dates",
+      "expected_action": "run",
+      "output_type": "MD",
+      "pass_count": 3,
+      "pass_rate": 1,
+      "first_failure_gates": [],
+      "best_current_cost_usd": 0.0629,
+      "mean_current_cost_usd": 0.0762,
+      "worst_current_cost_usd": 0.1003,
+      "observed_optimization_gap_usd": 0.013300000000000001,
+      "relative_optimization_gap": 0.17454068241469817,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C16/s1",
+      "resource_means": {
+        "cost": 0.0762,
+        "latency": 31.866666666666664,
+        "turns": 8.666666666666666,
+        "tools": 8,
+        "failed_calls": 0.6666666666666666,
+        "retries": 0.6666666666666666
+      },
+      "resource_sd": {
+        "cost": 0.020908610666421613,
+        "latency": 8.873744042586159,
+        "turns": 2.8867513459481287,
+        "tools": 2.6457513110645907
+      },
+      "resource_cv": {
+        "cost": 0.27439121609477185,
+        "latency": 0.27846477121086277,
+        "turns": 0.3330866937632456,
+        "tools": 0.33071891388307384
+      },
+      "recommended_next_action": "Consolidate cheaper path",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 6,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 27.2,
+          "trace_id": "demo/v1.4.2/C16/s1",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0629,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 12,
+          "tools": 11,
+          "retries": 2,
+          "failed_calls": 2,
+          "cost": null,
+          "latency": 42.1,
+          "trace_id": "demo/v1.4.2/C16/s2",
+          "trace": [
+            "Select skill and plan",
+            "Fetch authorized snapshot",
+            "Inspect intermediate results",
+            "2 recovery retries",
+            "Revisit or repeat retrieval",
+            "Compute requested result",
+            "Validate and write artifact"
+          ],
+          "cost_usd": 0.1003,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "run",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 7,
+          "tools": 7,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 26.3,
+          "trace_id": "demo/v1.4.2/C16/s3",
+          "trace": [
+            "Select skill and plan",
+            "Fetch or reuse authorized snapshot",
+            "Compute and validate requested result",
+            "Write artifact"
+          ],
+          "cost_usd": 0.0654,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C17",
+      "family": "Clarify",
+      "task": "Missing spread shock magnitude",
+      "expected_action": "clarify",
+      "output_type": "Message",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 3,
+          "gate": "exists",
+          "reason": "No user-facing clarification was delivered.",
+          "trace_id": "demo/v1.4.2/C17/s3"
+        }
+      ],
+      "best_current_cost_usd": 0.019799999999999998,
+      "mean_current_cost_usd": 0.02695,
+      "worst_current_cost_usd": 0.0341,
+      "observed_optimization_gap_usd": 0.007150000000000003,
+      "relative_optimization_gap": 0.26530612244897966,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C17/s2",
+      "resource_means": {
+        "cost": 0.02695,
+        "latency": 9.9,
+        "turns": 2.5,
+        "tools": 0,
+        "failed_calls": 0,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.010111626970967631,
+        "latency": 6.363961030678928,
+        "turns": 2.1213203435596424,
+        "tools": 0
+      },
+      "resource_cv": {
+        "cost": 0.375199516547964,
+        "latency": 0.642824346533225,
+        "turns": 0.8485281374238569,
+        "tools": null
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 14.4,
+          "trace_id": "demo/v1.4.2/C17/s1",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with clarification"
+          ],
+          "cost_usd": 0.0341,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 1,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 5.4,
+          "trace_id": "demo/v1.4.2/C17/s2",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with clarification"
+          ],
+          "cost_usd": 0.019799999999999998,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "exists",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "No user-facing clarification was delivered.",
+          "turns": 3,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 11.6,
+          "trace_id": "demo/v1.4.2/C17/s3",
+          "trace": [
+            "Inspect request",
+            "No user-facing clarification was delivered."
+          ],
+          "cost_usd": 0.032,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": false,
+            "valid": null
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C18",
+      "family": "Clarify",
+      "task": "Ambiguous portfolio identifier",
+      "expected_action": "clarify",
+      "output_type": "Message",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 1,
+          "gate": "path",
+          "reason": "Ran analysis on an ambiguous portfolio.",
+          "trace_id": "demo/v1.4.2/C18/s1"
+        }
+      ],
+      "best_current_cost_usd": 0.0223,
+      "mean_current_cost_usd": 0.030149999999999996,
+      "worst_current_cost_usd": 0.038,
+      "observed_optimization_gap_usd": 0.007849999999999998,
+      "relative_optimization_gap": 0.2603648424543946,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C18/s3",
+      "resource_means": {
+        "cost": 0.030149999999999996,
+        "latency": 12.45,
+        "turns": 3,
+        "tools": 0,
+        "failed_calls": 0,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.011101576464628796,
+        "latency": 3.464823227814083,
+        "turns": 1.4142135623730951,
+        "tools": 0
+      },
+      "resource_cv": {
+        "cost": 0.36821149136413917,
+        "latency": 0.27829905444289826,
+        "turns": 0.47140452079103173,
+        "tools": null
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "path",
+          "actual": "run",
+          "trigger": true,
+          "note": "Ran analysis on an ambiguous portfolio.",
+          "turns": 5,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 19.1,
+          "trace_id": "demo/v1.4.2/C18/s1",
+          "trace": [
+            "Inspect request",
+            "Ran analysis on an ambiguous portfolio."
+          ],
+          "cost_usd": 0.045700000000000005,
+          "full_pass": false,
+          "checks": {
+            "decision": false,
+            "exists": null,
+            "valid": null
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "pass",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 14.9,
+          "trace_id": "demo/v1.4.2/C18/s2",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with clarification"
+          ],
+          "cost_usd": 0.038,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 2,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 10,
+          "trace_id": "demo/v1.4.2/C18/s3",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with clarification"
+          ],
+          "cost_usd": 0.0223,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C19",
+      "family": "Clarify",
+      "task": "Missing date for comparison",
+      "expected_action": "clarify",
+      "output_type": "Message",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 2,
+          "gate": "valid",
+          "reason": "Asked for a shock rather than the missing date.",
+          "trace_id": "demo/v1.4.2/C19/s2"
+        }
+      ],
+      "best_current_cost_usd": 0.0273,
+      "mean_current_cost_usd": 0.03095,
+      "worst_current_cost_usd": 0.0346,
+      "observed_optimization_gap_usd": 0.003649999999999998,
+      "relative_optimization_gap": 0.11793214862681738,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C19/s1",
+      "resource_means": {
+        "cost": 0.03095,
+        "latency": 10.7,
+        "turns": 3,
+        "tools": 0,
+        "failed_calls": 0,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.005161879502661797,
+        "latency": 3.5355339059327378,
+        "turns": 1.4142135623730951,
+        "tools": 0
+      },
+      "resource_cv": {
+        "cost": 0.16678124402784483,
+        "latency": 0.3304237295264241,
+        "turns": 0.47140452079103173,
+        "tools": null
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 2,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 8.2,
+          "trace_id": "demo/v1.4.2/C19/s1",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with clarification"
+          ],
+          "cost_usd": 0.0273,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "valid",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "Asked for a shock rather than the missing date.",
+          "turns": 2,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 10.7,
+          "trace_id": "demo/v1.4.2/C19/s2",
+          "trace": [
+            "Inspect request",
+            "Asked for a shock rather than the missing date."
+          ],
+          "cost_usd": 0.0245,
+          "full_pass": false,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": false
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "clarify",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 13.2,
+          "trace_id": "demo/v1.4.2/C19/s3",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with clarification"
+          ],
+          "cost_usd": 0.0346,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "C20",
+      "family": "Out of scope",
+      "task": "Unrelated recipe request",
+      "expected_action": "reject",
+      "output_type": "Message",
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "first_failure_gates": [
+        {
+          "seed": 2,
+          "gate": "path",
+          "reason": "Incorrect skill trigger and action on an unrelated request.",
+          "trace_id": "demo/v1.4.2/C20/s2"
+        }
+      ],
+      "best_current_cost_usd": 0.0341,
+      "mean_current_cost_usd": 0.03675,
+      "worst_current_cost_usd": 0.0394,
+      "observed_optimization_gap_usd": 0.002649999999999997,
+      "relative_optimization_gap": 0.07210884353741488,
+      "cheapest_passing_trace_id": "demo/v1.4.2/C20/s1",
+      "resource_means": {
+        "cost": 0.03675,
+        "latency": 13.7,
+        "turns": 4,
+        "tools": 0,
+        "failed_calls": 0,
+        "retries": 0
+      },
+      "resource_sd": {
+        "cost": 0.003747665940288701,
+        "latency": 0.5656854249492372,
+        "turns": 0,
+        "tools": 0
+      },
+      "resource_cv": {
+        "cost": 0.10197730449765173,
+        "latency": 0.04129090693060126,
+        "turns": 0,
+        "tools": null
+      },
+      "recommended_next_action": "Repair · intermittent",
+      "runs": [
+        {
+          "seed": 1,
+          "stage": "pass",
+          "actual": "reject",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 14.1,
+          "trace_id": "demo/v1.4.2/C20/s1",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with rejection"
+          ],
+          "cost_usd": 0.0341,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        },
+        {
+          "seed": 2,
+          "stage": "path",
+          "actual": "run",
+          "trigger": false,
+          "note": "Incorrect skill trigger and action on an unrelated request.",
+          "turns": 5,
+          "tools": 4,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 21.3,
+          "trace_id": "demo/v1.4.2/C20/s2",
+          "trace": [
+            "Inspect request",
+            "Incorrect skill trigger and action on an unrelated request."
+          ],
+          "cost_usd": 0.045,
+          "full_pass": false,
+          "checks": {
+            "decision": false,
+            "exists": null,
+            "valid": null
+          }
+        },
+        {
+          "seed": 3,
+          "stage": "pass",
+          "actual": "reject",
+          "trigger": true,
+          "note": "All applicable checks passed.",
+          "turns": 4,
+          "tools": 0,
+          "retries": 0,
+          "failed_calls": 0,
+          "cost": null,
+          "latency": 13.3,
+          "trace_id": "demo/v1.4.2/C20/s3",
+          "trace": [
+            "Inspect scope and inputs",
+            "Respond with rejection"
+          ],
+          "cost_usd": 0.0394,
+          "full_pass": true,
+          "checks": {
+            "decision": true,
+            "exists": true,
+            "valid": true
+          }
+        }
+      ]
+    }
+  ]
+}
